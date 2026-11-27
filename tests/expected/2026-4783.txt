@@ -1,0 +1,108 @@
+Titel
+VULN - Keycloak: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen
+
+Einschätzung
+NICHT BEWERTET – keine Quelle zur Ausnutzung verfügbar
+Achtung: CISA KEV nicht geprüft, CISA-Einschätzung nicht geprüft, EPSS nicht geprüft.
+
+Kurzbeschreibung
+Das BSI informiert über eine Sicherheitsmeldung. Ein Angreifer kann mehrere Schwachstellen in Keycloak ausnutzen, um Sicherheitsvorkehrungen zu umgehen und vertrauliche Informationen offenzulegen.
+
+Produktbeschreibung
+Keycloak ermöglicht Single Sign-On mit Identity and Access Management für moderne Anwendungen und Dienste.
+
+Angriff
+Ein Angreifer kann mehrere Schwachstellen in Keycloak ausnutzen, um Sicherheitsvorkehrungen zu umgehen und vertrauliche Informationen offenzulegen.
+
+Hersteller
+Open Source
+
+Betroffene Produkte und Versionen
+* Open Source Keycloak keycloak-services
+* Open Source Keycloak Operator
+
+Betroffene Betriebssysteme
+* Sonstiges
+* UNIX
+
+Behobene Versionen
+Nicht angegeben
+
+Schwachstellen
+* CVE-2026-135768
+* CVE-2026-136451
+
+Schwachstellentyp (CWE)
+Nicht angegeben
+
+Schweregrad
+mittel
+
+CVSS
+Nicht angegeben
+
+Technische Beschreibung
+Die BSI-Meldung enthält keine weiterführende technische Beschreibung. Für technische Details sind die weiterführenden Referenzen zu prüfen.
+
+Mögliche Auswirkungen
+* Umgehen von Sicherheitsmaßnahmen
+* Offenlegung von Informationen
+
+Angriffsvoraussetzungen
+
+Remoteangriff:
+Nicht angegeben
+
+Lokaler Angriff:
+Nicht angegeben
+
+Authentisierung erforderlich:
+Nicht angegeben
+
+Benutzerinteraktion erforderlich:
+Nicht angegeben
+
+Erforderliche Berechtigungen:
+Nicht angegeben
+
+Angreiferposition:
+Nicht angegeben
+
+Angriffskomplexität:
+Nicht angegeben
+
+Bekannte aktive Ausnutzung
+Nicht angegeben
+
+Verfügbare Gegenmaßnahmen
+Nicht angegeben
+
+Weiterführende Referenzen
+* GitHub Security Advisory GHSA-r2gq-8phg-jm54 vom 2026-11-24
+  https://github.com/advisories/GHSA-r2gq-8phg-jm54
+* GitHub Security Advisory GHSA-84HR-QP5H-PRWG vom 2026-11-24
+  https://github.com/advisories/GHSA-84HR-QP5H-PRWG
+* Red Hat Customer Portal vom 2026-11-24 - CVE-2026-135768
+  https://access.redhat.com/security/cve/CVE-2026-135768
+* Red Hat Customer Portal vom 2026-11-24 - CVE-2026-136451
+  https://access.redhat.com/security/cve/CVE-2026-136451
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4783
+
+Tenable
+https://tenable.example.org/tsc/search/cve/CVE-2026-135768
+https://tenable.example.org/tsc/search/cve/CVE-2026-136451

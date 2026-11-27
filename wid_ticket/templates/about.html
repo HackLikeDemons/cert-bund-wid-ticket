@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Über · WID Ticket Generator{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <h1>Über den WID Ticket Generator</h1>
+    <p>
+        Der Generator wertet Sicherheitsmeldungen des CERT-Bund (BSI) im
+        CSAF-2.0-Format aus und erzeugt daraus einen standardisierten
+        Tickettext für das Vulnerability Management. Er übernimmt nur Angaben,
+        die in der CSAF-Datei stehen. Was fehlt, wird als „Nicht angegeben“
+        gekennzeichnet und nicht frei ergänzt.
+    </p>
+</section>
+
+<div class="prose">
+    <section class="card">
+        <h2>Arbeitsweise</h2>
+        <ol class="steps">
+            <li><strong>WID-URL eingeben</strong>Portal-URL aus dem BSI-WID-Portal einfügen.</li>
+            <li><strong>CSAF-URL ermitteln</strong>Aus der WID-ID wird die Adresse der CSAF-JSON-Datei abgeleitet.</li>
+            <li><strong>CSAF-Daten auswerten</strong>Der Server lädt Dokument, Produktbaum, Schwachstellen und Referenzen und wertet sie aus.</li>
+            <li><strong>Ticket erzeugen</strong>Die Daten werden in die Ticketvorlage übertragen und können kopiert oder als .txt gespeichert werden.</li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2>Einschätzung</h2>
+        <p>
+            Ganz oben im Ticket steht, ob es Hinweise auf eine Ausnutzung gibt.
+            Der Schweregrad fließt nicht ein, er steht separat im Ticket.
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Einschätzung</th><th>Wann</th></tr></thead>
+                <tbody>
+                    <tr><td>DRINGEND</td><td>Eine CVE steht im CISA-KEV-Katalog oder ist laut CISA-Einschätzung (SSVC) „aktiv ausgenutzt“.</td></tr>
+                    <tr><td>ERHÖHT – Angriff wahrscheinlich</td><td>Der EPSS-Wert ist hoch (ab 10 %).</td></tr>
+                    <tr><td>ERHÖHT – Exploit-Code öffentlich</td><td>CISA meldet einen Proof of Concept oder die BSI-Meldung verlinkt einen PoC/Exploit. Ein Angriff ist damit leichter, aber nicht unbedingt wahrscheinlich. Der EPSS-Wert wird zum Vergleich mitgenannt.</td></tr>
+                    <tr><td>NORMAL</td><td>Keiner dieser Hinweise. Das Ticket nennt, was geprüft wurde.</td></tr>
+                    <tr><td>NICHT BEWERTET</td><td>Keine Quelle zur Ausnutzung verfügbar.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            Konnte eine Quelle nicht oder nur teilweise geprüft werden, steht ein
+            Hinweis „Achtung“ dabei. „NORMAL“ heißt dann nur, dass in den geprüften
+            Quellen nichts gefunden wurde.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Verarbeitete CSAF-Daten</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Ticketfeld</th><th>CSAF-Quelle</th><th>Verarbeitung</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Titel</td><td><code>document.title</code></td><td>Vorhandene Präfixe entfernen, <code>VULN -</code> voranstellen.</td></tr>
+                    <tr><td>Produktbeschreibung</td><td><code>document.notes[title=Produktbeschreibung]</code></td><td>Unverändert übernommen.</td></tr>
+                    <tr><td>Angriff</td><td><code>document.notes[title=Angriff]</code></td><td>Unverändert übernommen, auch als Kurzbeschreibung.</td></tr>
+                    <tr><td>Betriebssysteme</td><td><code>document.notes[title=Betroffene Betriebssysteme]</code></td><td>Als Aufzählung vereinheitlicht.</td></tr>
+                    <tr><td>Hersteller</td><td><code>product_tree.branches[category=vendor]</code></td><td>Rekursive Suche im Produktbaum.</td></tr>
+                    <tr><td>Betroffene Produkte</td><td><code>product_status.known_affected</code></td><td>Produkt-IDs werden Namen zugeordnet. Ohne Angabe gelten alle Produkte des Produktbaums als betroffen.</td></tr>
+                    <tr><td>Behobene Versionen</td><td><code>product_status.fixed</code></td><td>Nur ausgegeben, wenn das BSI die Angabe liefert.</td></tr>
+                    <tr><td>Schwachstellen</td><td><code>vulnerabilities[].cve</code></td><td>Format geprüft, Duplikate entfernt.</td></tr>
+                    <tr><td>Schwachstellentyp (CWE)</td><td><code>vulnerabilities[].cwe</code>, CVE.org, CISA KEV</td><td>Zusammengeführt und dedupliziert. Die BSI-Angabe hat Vorrang.</td></tr>
+                    <tr><td>Schweregrad</td><td><code>document.aggregate_severity.text</code></td><td>Die BSI-Einstufung hat Vorrang. Fehlt sie, wird der Schweregrad aus dem CVSS-Wert abgeleitet.</td></tr>
+                    <tr><td>CVSS</td><td><code>vulnerabilities[].scores</code></td><td>Höchster Basiswert aus CVSS 2.0, 3.x und 4.0. Liefert das BSI keinen Wert, wird er aus dem CVE-Datensatz (CVE.org) übernommen und mit Quelle gekennzeichnet.</td></tr>
+                    <tr><td>EPSS</td><td>FIRST EPSS (extern)</td><td>Wahrscheinlichkeit einer Ausnutzung in den nächsten 30 Tagen, mit Perzentil.</td></tr>
+                    <tr><td>Angriffsvoraussetzungen</td><td>BSI-Angriffstext, CVSS-Vektor</td><td>Remote/lokal, Authentisierung und Angreiferposition kommen aus der BSI-Beschreibung des Angreifers (z. B. „entfernter, anonymer Angreifer“), die für die ganze Meldung gilt. Benutzerinteraktion, Berechtigungen und Komplexität kommen aus dem CVSS-Vektor der höchstbewerteten Schwachstelle. Jeder Wert trägt seine Quelle ([BSI] oder [CVSS]). Widersprechen sich beide, steht ein Hinweis dabei.</td></tr>
+                    <tr><td>Aktive Ausnutzung</td><td>CISA-KEV-Katalog, CISA-SSVC aus CVE.org (extern)</td><td>Die CVEs werden mit dem Katalog bekannter ausgenutzter Schwachstellen abgeglichen. Übernommen werden Aufnahmedatum und Ransomware-Nutzung. Ergänzt wird CISAs SSVC-Einschätzung (aktiv ausgenutzt, Proof of Concept, keine). Ohne Eintrag ist eine Ausnutzung nicht ausgeschlossen.</td></tr>
+                    <tr><td>Technische Beschreibung</td><td><code>vulnerabilities[].notes</code></td><td>Nur ausdrücklich vorhandene Angaben.</td></tr>
+                    <tr><td>Mögliche Auswirkungen</td><td>BSI-Angriffstext</td><td>Aus den standardisierten BSI-Formulierungen („…, um beliebigen Programmcode auszuführen“) in 14 Kategorien abgeleitet. Die Begriffsgruppen stammen aus 400 WID-Meldungen; für alle wird mindestens eine Auswirkung erkannt.</td></tr>
+                    <tr><td>Gegenmaßnahmen</td><td><code>vulnerabilities[].remediations</code></td><td><code>details</code>-Einträge übernommen.</td></tr>
+                    <tr><td>Referenzen</td><td><code>document.references</code>, <code>vulnerabilities[].references</code></td><td>Nur HTTP(S), ohne BSI-Selbstreferenzen, dedupliziert.</td></tr>
+                    <tr><td>Tenable</td><td>erkannte CVEs</td><td>Eine Suchadresse im Tenable Security Center pro CVE.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="two-col">
+        <section class="card">
+            <h2>Validierung und Sicherheit</h2>
+            <ul class="check-list">
+                <li>Es werden nur HTTPS-URLs von <code>wid.cert-bund.de</code> angenommen.</li>
+                <li>Die WID-ID muss das Format <code>WID-SEC-JJJJ-NUMMER</code> haben.</li>
+                <li>Abgerufen werden nur die daraus gebildete CSAF-Adresse, der CISA-KEV-Katalog, FIRST EPSS und CVE.org. Andere Ziele sind nicht möglich.</li>
+                <li>An externe Quellen gehen ausschließlich öffentliche CVE-Kennungen. Der KEV-Abgleich findet lokal statt.</li>
+                <li>Referenzen werden nur übernommen, wenn sie HTTP- oder HTTPS-Adressen sind.</li>
+                <li>Fehler bei Eingabe, Zeitüberschreitung, HTTP, Verbindung und JSON werden getrennt gemeldet.</li>
+                <li>Die Content-Security-Policy erlaubt nur eigene Skripte und Styles.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Bekannte Einschränkungen</h2>
+            <ul class="check-list">
+                <li>Fehlende CVSS-Werte, Versionen oder Gegenmaßnahmen lassen sich nicht aus der WID-Datei ergänzen.</li>
+                <li>Angriffsvoraussetzungen gibt es nur, wenn das BSI einen CVSS-Vektor mitliefert. Bei mehreren CVEs gilt der Vektor der höchstbewerteten Schwachstelle.</li>
+                <li>CVE-Datensätze werden pro Ticket für höchstens 30 CVEs abgefragt.</li>
+                <li>Bei großen Meldungen (ab 25 CVEs oder 30 Referenzen) werden nur die wichtigsten CVEs aufgeführt und gleichartige Referenzen zusammengefasst. Die vollständigen Listen enthält die WID-Meldung.</li>
+                <li>Der CISA-KEV-Katalog wird bis zu 12 Stunden zwischengespeichert. Neue Einträge erscheinen deshalb mit Verzögerung.</li>
+                <li>Auswirkungen werden aus festen BSI-Formulierungen abgeleitet. Neue Formulierungen des BSI werden erst nach einer Ergänzung erkannt; der vollständige BSI-Text steht immer unter „Angriff“.</li>
+                <li>Tenable-Links funktionieren nur im internen Netz.</li>
+                <li>Die Ausgabe ist Klartext. Ob URLs im Ticketsystem klickbar sind, hängt vom Feld ab.</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="two-col">
+        <section class="card">
+            <h2>Geplante Erweiterungen</h2>
+            <ul class="check-list">
+                <li>Zuordnung, welche CVE welches Produkt betrifft</li>
+                <li>Priorisierung aus BSI-Schweregrad, CVSS, EPSS, KEV und interner Betroffenheit</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Betrieb</h2>
+            <p>
+                Der Generator läuft als Docker-Container mit Gunicorn.
+                Er wird über Umgebungsvariablen konfiguriert:
+            </p>
+            <dl class="config">
+                <dt><code>WID_TENABLE_CVE_URL</code></dt>
+                <dd>Basis-URL der Tenable-CVE-Suche. Der Wert <code>-</code> blendet den Abschnitt aus.</dd>
+                <dt><code>WID_KEV_URL</code></dt>
+                <dd>Adresse des CISA-KEV-Feeds. Der Wert <code>-</code> schaltet den Abgleich ab.</dd>
+                <dt><code>WID_KEV_TTL_HOURS</code></dt>
+                <dd>Cache-Dauer des KEV-Katalogs in Stunden (Standard: 12).</dd>
+                <dt><code>WID_EPSS_URL</code>, <code>WID_CVE_API_URL</code></dt>
+                <dd>Adressen von FIRST EPSS und CVE.org. Der Wert <code>-</code> schaltet die jeweilige Quelle ab.</dd>
+                <dt><code>WID_CVE_LOOKUP_MAX</code></dt>
+                <dd>Höchstzahl der CVE-Datensätze pro Ticket (Standard: 30).</dd>
+                <dt><code>WID_TICKET_MAX_CVES</code>, <code>WID_TICKET_MAX_REFERENCES</code></dt>
+                <dd>Schwellen für die kompakte Darstellung großer Meldungen (Standard: 25 bzw. 30, <code>0</code> = immer vollständig).</dd>
+                <dt><code>WID_HTTP_TIMEOUT</code></dt>
+                <dd>Timeout für den BSI-Abruf in Sekunden (Standard: 30).</dd>
+                <dt><code>HTTPS_PROXY</code></dt>
+                <dd>Ausgehender Proxy, falls erforderlich.</dd>
+                <dt><code>REQUESTS_CA_BUNDLE</code></dt>
+                <dd>Eigene CA-Datei, etwa bei TLS-Inspection.</dd>
+            </dl>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>Hinweise zur fachlichen Verwendung</h2>
+        <p>
+            Der erzeugte Tickettext ist eine Arbeitsgrundlage. Die zuständigen
+            technischen Stellen müssen weiterhin prüfen, ob die genannten
+            Produkte eingesetzt werden, ob verwundbare Komponenten erreichbar
+            sind und ob sich die Gegenmaßnahmen umsetzen lassen. Diese Prüfung
+            entscheidet über die tatsächliche Betroffenheit.
+        </p>
+        <p>
+            „Nicht angegeben“ bedeutet nur, dass das ausgewertete
+            CSAF-Dokument an dieser Stelle keine verwertbare Angabe enthält.
+        </p>
+    </section>
+</div>
+{% endblock %}

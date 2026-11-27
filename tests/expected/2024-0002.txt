@@ -1,0 +1,100 @@
+Titel
+VULN - Beispiel: CVSS 4.0 und 2.0
+
+Einschätzung
+NICHT BEWERTET – keine Quelle zur Ausnutzung verfügbar
+Achtung: CISA KEV nicht geprüft, CISA-Einschätzung nicht geprüft, EPSS nicht geprüft.
+
+Kurzbeschreibung
+Das BSI informiert über eine Sicherheitsmeldung. Ein lokaler Angreifer kann eine Schwachstelle ausnutzen, um seine Rechte zu erweitern.
+
+Produktbeschreibung
+Nicht angegeben
+
+Angriff
+Ein lokaler Angreifer kann eine Schwachstelle ausnutzen, um seine Rechte zu erweitern.
+
+Hersteller
+Nicht angegeben
+
+Betroffene Produkte und Versionen
+* Beispielprodukt 1.0
+
+Betroffene Betriebssysteme
+Nicht angegeben
+
+Behobene Versionen
+Nicht angegeben
+
+Schwachstellen
+* CVE-2024-2000
+* CVE-2024-2001
+
+Schwachstellentyp (CWE)
+Nicht angegeben
+
+Schweregrad
+hoch
+
+CVSS
+8.5 (CVSS 4.0)
+
+Technische Beschreibung
+Die BSI-Meldung enthält keine weiterführende technische Beschreibung. Für technische Details sind die weiterführenden Referenzen zu prüfen.
+
+Mögliche Auswirkungen
+* Erweiterung von Berechtigungen
+
+Angriffsvoraussetzungen
+[BSI] = BSI-Angriffsbeschreibung („lokaler Angreifer“), gilt für die gesamte Meldung.
+[CVSS] = CVSS-Vektor CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N von CVE-2024-2001; gilt nur für diese Schwachstelle.
+
+Remoteangriff:
+Nein [BSI]
+
+Lokaler Angriff:
+Ja [BSI]
+
+Authentisierung erforderlich:
+Ja [CVSS]
+
+Benutzerinteraktion erforderlich:
+Ja (passiv) [CVSS]
+
+Erforderliche Berechtigungen:
+Niedrig [CVSS]
+
+Angreiferposition:
+Lokal [BSI]
+
+Angriffskomplexität:
+Niedrig, zusätzliche Angriffsvoraussetzungen erforderlich (AT:P) [CVSS]
+
+Bekannte aktive Ausnutzung
+Nicht angegeben
+
+Verfügbare Gegenmaßnahmen
+Nicht angegeben
+
+Weiterführende Referenzen
+Nicht angegeben
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0002
+
+Tenable
+https://tenable.example.org/tsc/search/cve/CVE-2024-2000
+https://tenable.example.org/tsc/search/cve/CVE-2024-2001

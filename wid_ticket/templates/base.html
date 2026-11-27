@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block title %}WID Ticket Generator{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ version }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{{ url_for('main.home') }}">
+                <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
+                    <path class="brand-check" d="m8.5 12 2.5 2.5 4.5-5" />
+                </svg>
+                <span>WID Ticket Generator</span>
+            </a>
+
+            <nav class="nav" aria-label="Hauptnavigation">
+                {% set page = request.endpoint %}
+                <a href="{{ url_for('main.home') }}"
+                   {% if page == 'main.home' %}aria-current="page"{% endif %}>Generator</a>
+                <a href="{{ url_for('main.about') }}"
+                   {% if page == 'main.about' %}aria-current="page"{% endif %}>Über</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        WID Ticket Generator {{ version }} · Datenquelle: CERT-Bund / BSI WID (CSAF 2.0)
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

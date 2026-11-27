@@ -1,0 +1,56 @@
+{
+ "document": {
+  "title": "Beispiel: CVSS 4.0 und 2.0",
+  "aggregate_severity": {
+   "text": "Hoch"
+  },
+  "notes": [
+   {
+    "title": "Angriff",
+    "text": "Ein lokaler Angreifer kann eine Schwachstelle ausnutzen, um seine Rechte zu erweitern."
+   }
+  ]
+ },
+ "product_tree": {
+  "full_product_names": [
+   {
+    "product_id": "A",
+    "name": "Beispielprodukt 1.0"
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "CVE-2024-2000",
+   "product_status": {
+    "known_affected": [
+     "A"
+    ]
+   },
+   "scores": [
+    {
+     "cvss_v2": {
+      "baseScore": 4.6,
+      "vectorString": "AV:L/AC:L/Au:N/C:P/I:P/A:P"
+     }
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2024-2001",
+   "product_status": {
+    "known_affected": [
+     "A"
+    ]
+   },
+   "scores": [
+    {
+     "cvss_v4": {
+      "baseScore": 8.5,
+      "vectorString": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+services:
+  wid-ticket-generator:
+    build: .
+    image: wid-ticket-generator:latest
+    container_name: wid-ticket-generator
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Basis-URL der Tenable-CVE-Suche, wird aus der Datei .env gelesen
+      # (Vorlage: .env.example). Leer = kein Tenable-Abschnitt im Ticket.
+      WID_TENABLE_CVE_URL: "${WID_TENABLE_CVE_URL:-}"
+      WID_HTTP_TIMEOUT: "30"
+      # Abgleich mit dem CISA-KEV-Katalog; "-" schaltet ihn ab.
+      # WID_KEV_URL: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      WID_KEV_TTL_HOURS: "12"
+      # FIRST EPSS und CVE.org (CWE, CVSS-Fallback, CISA-SSVC); "-" schaltet ab.
+      # WID_EPSS_URL: "https://api.first.org/data/v1/epss"
+      # WID_CVE_API_URL: "https://cveawg.mitre.org/api/cve/"
+      WID_CVE_LOOKUP_MAX: "30"
+      WID_ENRICHMENT_TIMEOUT: "10"
+      # Ab so vielen CVEs/Referenzen wird das Ticket kompakt dargestellt (0 = nie).
+      WID_TICKET_MAX_CVES: "25"
+      WID_TICKET_MAX_REFERENCES: "30"
+      # Bei Bedarf: ausgehender Proxy und interne CA (TLS-Inspection)
+      # HTTPS_PROXY: "http://proxy.example:3128"
+      # REQUESTS_CA_BUNDLE: "/certs/ca-bundle.pem"
+    # volumes:
+    #   - ./certs:/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

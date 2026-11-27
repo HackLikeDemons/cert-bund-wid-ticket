@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+    <h1>Vulnerability-Ticket aus einer WID-Meldung</h1>
+    <p>
+        WID-URL aus dem CERT-Bund-Portal einfügen. Der Generator lädt die
+        zugehörigen CSAF-Daten und erstellt daraus ein standardisiertes Ticket.
+    </p>
+</section>
+
+<form id="generateForm" class="card search" novalidate>
+    <label class="label" for="widUrl">WID-URL</label>
+
+    <div class="search-row">
+        <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+            </svg>
+            <input type="url" id="widUrl" name="widUrl" autocomplete="off"
+                   spellcheck="false" aria-describedby="widUrlHint"
+                   placeholder="https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4783">
+            <button type="button" class="icon-button input-clear" id="clearButton"
+                    title="Eingaben löschen" aria-label="Eingaben löschen" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+        </div>
+
+        <button type="submit" class="button button-primary" id="generateButton">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="button-label">Ticket erzeugen</span>
+        </button>
+    </div>
+
+    <p class="hint" id="widUrlHint">
+        Erwartet wird eine Portal-URL von <code>wid.cert-bund.de</code> mit
+        <code>name=WID-SEC-JJJJ-NUMMER</code>. Beim Einfügen startet die
+        Erzeugung automatisch.
+    </p>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+
+<div id="emptyState" class="card empty">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 13h6M10 17h4" />
+    </svg>
+    <p>Noch kein Ticket erzeugt.</p>
+</div>
+
+<div id="result" class="result" hidden>
+    <section id="assessment" class="assessment" aria-live="polite">
+        <svg class="assessment-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" />
+        </svg>
+        <div>
+            <h2 id="assessmentLabel" class="assessment-label"></h2>
+            <ul id="assessmentReasons" class="assessment-reasons"></ul>
+            <p id="assessmentCaveats" class="assessment-caveats" hidden></p>
+        </div>
+    </section>
+
+    <aside class="card summary" aria-labelledby="summaryTitle">
+        <div class="summary-head">
+            <div class="badges">
+                <span id="severityBadge" class="badge"></span>
+                <span id="kevBadge" class="badge sev-critical" title="Im CISA-Katalog bekannter ausgenutzter Schwachstellen gelistet" hidden>KEV</span>
+            </div>
+            <span id="cvssValue" class="muted"></span>
+        </div>
+
+        <h2 id="summaryTitle" class="summary-title"></h2>
+
+        <dl class="facts">
+            <div>
+                <dt>Hersteller</dt>
+                <dd id="vendorList"></dd>
+            </div>
+            <div id="exploitRow" hidden>
+                <dt>Aktive Ausnutzung (CISA)</dt>
+                <dd id="exploitInfo"></dd>
+            </div>
+            <div id="epssRow" hidden>
+                <dt>Angriffswahrscheinlichkeit (EPSS, 30 Tage)</dt>
+                <dd id="epssInfo"></dd>
+            </div>
+            <div id="attackRow">
+                <dt>Angriffsweg (CVSS)</dt>
+                <dd id="attackInfo"></dd>
+            </div>
+            <div>
+                <dt>Schwachstellen</dt>
+                <dd>
+                    <ul id="cveList" class="chips"></ul>
+                    <button type="button" class="link-button copy-all" id="copyCvesButton" hidden>Alle CVEs kopieren</button>
+                </dd>
+            </div>
+            <div id="cweRow" hidden>
+                <dt>Schwachstellentyp (CWE)</dt>
+                <dd><ul id="cweList" class="plain-list"></ul></dd>
+            </div>
+            <div>
+                <dt>Betroffene Produkte</dt>
+                <dd><ul id="productList" class="plain-list"></ul></dd>
+            </div>
+            <div>
+                <dt>Behobene Versionen</dt>
+                <dd id="fixedInfo"></dd>
+            </div>
+            <div>
+                <dt>Referenzen</dt>
+                <dd id="referenceInfo"></dd>
+            </div>
+        </dl>
+
+        <div class="source-links">
+            <a id="portalLink" href="#" target="_blank" rel="noopener noreferrer">WID-Portal öffnen</a>
+            <a id="csafLink" href="#" target="_blank" rel="noopener noreferrer">CSAF-Datei öffnen</a>
+            <button type="button" class="link-button" id="copyCsafButton">CSAF-URL kopieren</button>
+        </div>
+    </aside>
+
+    <section class="card ticket" aria-labelledby="ticketLabel">
+        <div class="ticket-toolbar">
+            <div>
+                <label id="ticketLabel" class="label" for="ticket">Ticket</label>
+                <span id="ticketLength" class="muted">0 Zeichen</span>
+            </div>
+
+            <div class="toolbar-actions">
+                <button type="button" class="button button-secondary" id="downloadButton">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
+                    Als .txt
+                </button>
+                <button type="button" class="button button-primary" id="copyTicketButton">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
+                    Kopieren
+                </button>
+            </div>
+        </div>
+
+        <textarea id="ticket" name="ticket" spellcheck="false"
+                  aria-describedby="ticketHint"></textarea>
+        <p class="hint" id="ticketHint">
+            Der Text kann vor dem Kopieren direkt bearbeitet werden.
+        </p>
+    </section>
+</div>
+
+<input type="hidden" id="csafUrl">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}?v={{ version }}"></script>
+{% endblock %}

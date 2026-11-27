@@ -1,0 +1,141 @@
+Titel
+VULN - Linux Kernel: Mehrere Schwachstellen
+
+Einschätzung
+ERHÖHT – Exploit-Code öffentlich
+* PoC/Exploit in der BSI-Meldung: CVE-2024-1007
+Achtung: CISA KEV nicht geprüft, CISA-Einschätzung nicht geprüft, EPSS nicht geprüft.
+
+Kurzbeschreibung
+Das BSI informiert über eine Sicherheitsmeldung. Ein lokaler Angreifer kann mehrere Schwachstellen im Linux Kernel ausnutzen, um einen Denial of Service Angriff herbeizuführen.
+
+Produktbeschreibung
+Nicht angegeben
+
+Angriff
+Ein lokaler Angreifer kann mehrere Schwachstellen im Linux Kernel ausnutzen, um einen Denial of Service Angriff herbeizuführen.
+
+Hersteller
+Nicht angegeben
+
+Betroffene Produkte und Versionen
+* Open Source Linux Kernel
+
+Betroffene Betriebssysteme
+Nicht angegeben
+
+Behobene Versionen
+Nicht angegeben
+
+Schwachstellen
+40 CVEs. Hervorgehoben sind die 10 wichtigsten (nach CISA KEV, CISA-Einschätzung, PoC-Referenzen, CVSS und EPSS):
+* CVE-2024-1007 (PoC/Exploit in den Referenzen)
+* CVE-2024-1000
+* CVE-2024-1001
+* CVE-2024-1002
+* CVE-2024-1003
+* CVE-2024-1004
+* CVE-2024-1005
+* CVE-2024-1006
+* CVE-2024-1008
+* CVE-2024-1009
+Die übrigen 30 CVEs enthält die Quelle (WID-Meldung).
+
+Schwachstellentyp (CWE)
+Nicht angegeben
+
+Schweregrad
+hoch
+
+CVSS
+Nicht angegeben
+
+Technische Beschreibung
+Die BSI-Meldung enthält keine weiterführende technische Beschreibung. Für technische Details sind die weiterführenden Referenzen zu prüfen.
+
+Mögliche Auswirkungen
+* Beeinträchtigung der Verfügbarkeit (Denial of Service)
+
+Angriffsvoraussetzungen
+[BSI] = BSI-Angriffsbeschreibung („lokaler Angreifer“), gilt für die gesamte Meldung.
+
+Remoteangriff:
+Nein [BSI]
+
+Lokaler Angriff:
+Ja [BSI]
+
+Authentisierung erforderlich:
+Nicht angegeben
+
+Benutzerinteraktion erforderlich:
+Nicht angegeben
+
+Erforderliche Berechtigungen:
+Nicht angegeben
+
+Angreiferposition:
+Lokal [BSI]
+
+Angriffskomplexität:
+Nicht angegeben
+
+Bekannte aktive Ausnutzung
+Nicht angegeben
+
+Verfügbare Gegenmaßnahmen
+Nicht angegeben
+
+Weiterführende Referenzen
+44 Referenzen, gleichartige Meldungen sind zusammengefasst. Die vollständige Liste enthält die Quelle (WID-Meldung).
+* Kernel CVE Announce Mailingliste
+  https://lore.kernel.org/linux-cve-announce/
+* Debian Security Advisory DSA-5001 vom 2024-03-01
+  https://lists.debian.org/debian-security-announce/2024/msg00001.html
+* Debian Security Advisory DSA-5002 vom 2024-04-01
+  https://lists.debian.org/debian-security-announce/2024/msg00002.html
+* PoC CVE-2024-1007
+  https://github.com/example/poc-cve-2024-1007
+* Linux Kernel CVE Announcement: 20 Meldungen, die neuesten 3:
+  Linux Kernel CVE Announcement CVE-2024-1019
+  https://lore.kernel.org/linux-cve-announce/CVE-2024-1019
+  Linux Kernel CVE Announcement CVE-2024-1018
+  https://lore.kernel.org/linux-cve-announce/CVE-2024-1018
+  Linux Kernel CVE Announcement CVE-2024-1017
+  https://lore.kernel.org/linux-cve-announce/CVE-2024-1017
+* SUSE Security Update: 20 Meldungen, die neuesten 3:
+  SUSE Security Update SUSE-SU-2024:108-1 vom 2024-09-18
+  https://www.suse.com/support/update/announcement/2024/suse-su-2024108-1/
+  SUSE Security Update SUSE-SU-2024:117-1 vom 2024-09-17
+  https://www.suse.com/support/update/announcement/2024/suse-su-2024117-1/
+  SUSE Security Update SUSE-SU-2024:107-1 vom 2024-08-17
+  https://www.suse.com/support/update/announcement/2024/suse-su-2024107-1/
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0003
+
+Tenable
+https://tenable.example.org/tsc/search/cve/CVE-2024-1007
+https://tenable.example.org/tsc/search/cve/CVE-2024-1000
+https://tenable.example.org/tsc/search/cve/CVE-2024-1001
+https://tenable.example.org/tsc/search/cve/CVE-2024-1002
+https://tenable.example.org/tsc/search/cve/CVE-2024-1003
+https://tenable.example.org/tsc/search/cve/CVE-2024-1004
+https://tenable.example.org/tsc/search/cve/CVE-2024-1005
+https://tenable.example.org/tsc/search/cve/CVE-2024-1006
+https://tenable.example.org/tsc/search/cve/CVE-2024-1008
+https://tenable.example.org/tsc/search/cve/CVE-2024-1009
+Links nur für die 10 hervorgehobenen CVEs.

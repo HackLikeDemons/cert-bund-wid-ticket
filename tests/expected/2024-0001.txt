@@ -1,0 +1,103 @@
+Titel
+VULN - Foo: Codeausführung
+
+Einschätzung
+NICHT BEWERTET – keine Quelle zur Ausnutzung verfügbar
+Achtung: CISA KEV nicht geprüft, CISA-Einschätzung nicht geprüft, EPSS nicht geprüft.
+
+Kurzbeschreibung
+Das BSI informiert über eine Sicherheitsmeldung. Ein entfernter Angreifer kann eine Schwachstelle ausnutzen, um beliebigen Code auszuführen und einen Denial-of-Service-Angriff durchzuführen.
+
+Produktbeschreibung
+Nicht angegeben
+
+Angriff
+Ein entfernter Angreifer kann eine Schwachstelle ausnutzen, um beliebigen Code auszuführen und einen Denial-of-Service-Angriff durchzuführen.
+
+Hersteller
+Acme
+
+Betroffene Produkte und Versionen
+* Foo 1.0
+
+Betroffene Betriebssysteme
+* Linux
+* Windows
+
+Behobene Versionen
+* Acme Foo 2.0
+
+Schwachstellen
+* CVE-2024-1234
+
+Schwachstellentyp (CWE)
+* CWE-787: Out-of-bounds Write
+
+Schweregrad
+kritisch
+
+CVSS
+9.8 (CVSS 3.1)
+
+Technische Beschreibung
+Heap overflow in parser.
+
+Mögliche Auswirkungen
+* Ausführung von beliebigem Programmcode
+* Beeinträchtigung der Verfügbarkeit (Denial of Service)
+
+Angriffsvoraussetzungen
+[BSI] = BSI-Angriffsbeschreibung („entfernter Angreifer“), gilt für die gesamte Meldung.
+[CVSS] = CVSS-Vektor CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H von CVE-2024-1234; gilt nur für diese Schwachstelle.
+
+Remoteangriff:
+Ja (über das Netzwerk) [BSI]
+
+Lokaler Angriff:
+Nicht erforderlich (remote ausnutzbar) [BSI]
+
+Authentisierung erforderlich:
+Nein [CVSS]
+
+Benutzerinteraktion erforderlich:
+Nein [CVSS]
+
+Erforderliche Berechtigungen:
+Keine [CVSS]
+
+Angreiferposition:
+Netzwerk [BSI]
+
+Angriffskomplexität:
+Niedrig [CVSS]
+
+Bekannte aktive Ausnutzung
+Nicht angegeben
+
+Verfügbare Gegenmaßnahmen
+* Update auf 2.0
+
+Weiterführende Referenzen
+* Externe Referenz - CVE-2024-1234
+  https://nvd.nist.gov/vuln/detail/cve-2024-1234
+* Vendor
+  https://acme.example/sa
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0001
+
+Tenable
+https://tenable.example.org/tsc/search/cve/CVE-2024-1234

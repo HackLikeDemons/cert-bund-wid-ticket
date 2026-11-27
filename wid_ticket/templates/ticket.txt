@@ -1,0 +1,105 @@
+Titel
+VULN - {{ title }}
+
+Einschätzung
+{{ assessment }}
+
+Kurzbeschreibung
+{{ short_description }}
+
+Produktbeschreibung
+{{ product_description }}
+
+Angriff
+{{ attack }}
+
+Hersteller
+{{ vendors }}
+
+Betroffene Produkte und Versionen
+{{ affected_products }}
+
+Betroffene Betriebssysteme
+{{ operating_systems }}
+
+Behobene Versionen
+{{ fixed_products }}
+
+Schwachstellen
+{{ cves }}
+
+Schwachstellentyp (CWE)
+{{ cwes }}
+
+Schweregrad
+{{ severity }}
+
+CVSS
+{{ cvss }}
+{%- if epss is not none %}
+
+EPSS
+{{ epss }}
+{%- endif %}
+
+Technische Beschreibung
+{{ technical_description }}
+
+Mögliche Auswirkungen
+{{ possible_impacts }}
+
+Angriffsvoraussetzungen
+{%- if prerequisites_source %}
+{{ prerequisites_source }}
+{%- endif %}
+
+Remoteangriff:
+{{ prerequisites.remote or "Nicht angegeben" }}
+
+Lokaler Angriff:
+{{ prerequisites.local or "Nicht angegeben" }}
+
+Authentisierung erforderlich:
+{{ prerequisites.authentication or "Nicht angegeben" }}
+
+Benutzerinteraktion erforderlich:
+{{ prerequisites.user_interaction or "Nicht angegeben" }}
+
+Erforderliche Berechtigungen:
+{{ prerequisites.privileges or "Nicht angegeben" }}
+
+Angreiferposition:
+{{ prerequisites.attacker_position or "Nicht angegeben" }}
+
+Angriffskomplexität:
+{{ prerequisites.complexity or "Nicht angegeben" }}
+
+Bekannte aktive Ausnutzung
+{{ exploitation }}
+
+Verfügbare Gegenmaßnahmen
+{{ remediations }}
+
+Weiterführende Referenzen
+{{ references }}
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+{{ source_url }}
+{%- if tenable_links is not none %}
+
+Tenable
+{{ tenable_links }}
+{%- endif %}

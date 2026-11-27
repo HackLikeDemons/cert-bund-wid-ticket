@@ -1,0 +1,121 @@
+{
+ "document": {
+  "title": "VULN - [Sicherheitslücke] Foo: Codeausführung",
+  "aggregate_severity": "bad",
+  "notes": [
+   {
+    "title": "Angriff",
+    "text": "Ein entfernter Angreifer kann eine Schwachstelle ausnutzen, um beliebigen Code auszuführen und einen Denial-of-Service-Angriff durchzuführen."
+   },
+   {
+    "title": "Betroffene Betriebssysteme",
+    "text": "* Linux\n- Linux\n\n- Windows"
+   },
+   "junk"
+  ],
+  "references": [
+   {
+    "category": "external",
+    "summary": "",
+    "url": "https://nvd.nist.gov/vuln/detail/cve-2024-1234"
+   },
+   {
+    "category": "external",
+    "url": "javascript:alert(1)"
+   },
+   {
+    "url": "HTTPS://NVD.nist.gov/vuln/detail/CVE-2024-1234"
+   }
+  ]
+ },
+ "product_tree": {
+  "full_product_names": [
+   {
+    "product_id": "P1",
+    "name": "Foo 1.0"
+   }
+  ],
+  "branches": [
+   {
+    "category": "vendor",
+    "name": "Acme",
+    "branches": [
+     {
+      "category": "product_name",
+      "name": "Foo",
+      "branches": [
+       {
+        "category": "product_version",
+        "name": "2.0",
+        "product": {
+         "product_id": "P2",
+         "name": "Acme Foo 2.0"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "category": "vendor",
+    "name": "acme"
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "cve": "cve-2024-1234",
+   "product_status": {
+    "known_affected": [
+     "P1"
+    ],
+    "fixed": [
+     "P2",
+     "PX"
+    ]
+   },
+   "notes": [
+    {
+     "text": "Heap overflow in parser."
+    }
+   ],
+   "remediations": [
+    {
+     "details": "Update auf 2.0"
+    }
+   ],
+   "scores": [
+    {
+     "cvss_v3": {
+      "baseScore": "7.5",
+      "vectorString": "CVSS:3.0/AV:A/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H"
+     }
+    },
+    {
+     "cvss_v3_1": {
+      "base_score": 9.8,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+     }
+    }
+   ],
+   "references": [
+    {
+     "category": "self",
+     "url": "https://x"
+    },
+    {
+     "summary": "Vendor",
+     "url": "https://acme.example/sa"
+    }
+   ],
+   "cwe": {
+    "id": "CWE-787",
+    "name": "Out-of-bounds Write"
+   }
+  },
+  {
+   "cve": "nonsense"
+  },
+  "garbage"
+ ]
+}

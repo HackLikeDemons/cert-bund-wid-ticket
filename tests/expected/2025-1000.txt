@@ -1,0 +1,133 @@
+Titel
+VULN - VMware Tools: Schwachstelle ermöglicht Manipulation von Dateien
+
+Einschätzung
+NICHT BEWERTET – keine Quelle zur Ausnutzung verfügbar
+Achtung: CISA KEV nicht geprüft, CISA-Einschätzung nicht geprüft, EPSS nicht geprüft.
+
+Kurzbeschreibung
+Das BSI informiert über eine Sicherheitsmeldung. Ein lokaler Angreifer kann eine Schwachstelle in VMware Tools ausnutzen, um Dateien zu manipulieren.
+
+Produktbeschreibung
+VMware Tools sind Applikationen und Treiber, mit denen die Gast-Betriebssysteme in einer virtuellen Maschine unter VMware zusätzliche Funktionalitäten erhalten.
+
+Angriff
+Ein lokaler Angreifer kann eine Schwachstelle in VMware Tools ausnutzen, um Dateien zu manipulieren.
+
+Hersteller
+Amazon, Debian, Fedora, RESF, SUSE, Ubuntu, VMware
+
+Betroffene Produkte und Versionen
+* Debian Linux
+* SUSE Linux
+* Ubuntu Linux
+* VMware Tools <12.5.2
+* Amazon Linux 2
+* RESF Rocky Linux
+* Fedora Linux
+
+Betroffene Betriebssysteme
+* Linux
+* Sonstiges
+* UNIX
+* Windows
+
+Behobene Versionen
+Nicht angegeben
+
+Schwachstellen
+* CVE-2025-22247
+
+Schwachstellentyp (CWE)
+Nicht angegeben
+
+Schweregrad
+mittel
+
+CVSS
+Nicht angegeben
+
+Technische Beschreibung
+Die BSI-Meldung enthält keine weiterführende technische Beschreibung. Für technische Details sind die weiterführenden Referenzen zu prüfen.
+
+Mögliche Auswirkungen
+* Manipulation von Daten
+
+Angriffsvoraussetzungen
+[BSI] = BSI-Angriffsbeschreibung („lokaler Angreifer“), gilt für die gesamte Meldung.
+
+Remoteangriff:
+Nein [BSI]
+
+Lokaler Angriff:
+Ja [BSI]
+
+Authentisierung erforderlich:
+Nicht angegeben
+
+Benutzerinteraktion erforderlich:
+Nicht angegeben
+
+Erforderliche Berechtigungen:
+Nicht angegeben
+
+Angreiferposition:
+Lokal [BSI]
+
+Angriffskomplexität:
+Nicht angegeben
+
+Bekannte aktive Ausnutzung
+Nicht angegeben
+
+Verfügbare Gegenmaßnahmen
+Nicht angegeben
+
+Weiterführende Referenzen
+* VMware Security Advisory vom 2025-05-11
+  https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/25683
+* Ubuntu Security Notice USN-7508-1 vom 2025-05-13
+  https://ubuntu.com/security/notices/USN-7508-1
+* Debian Security Advisory DLA-4165 vom 2025-05-14
+  https://lists.debian.org/debian-lts-announce/2025/05/msg00017.html
+* Fedora Security Advisory FEDORA-2025-A6305306DD vom 2025-05-16
+  https://bodhi.fedoraproject.org/updates/FEDORA-2025-a6305306dd
+* Fedora Security Advisory FEDORA-2025-23653A72D9 vom 2025-05-16
+  https://bodhi.fedoraproject.org/updates/FEDORA-2025-23653a72d9
+* SUSE Security Update SUSE-SU-2025:1565-1 vom 2025-05-16
+  https://lists.suse.com/pipermail/sle-security-updates/2025-May/020834.html
+* SUSE Security Update SUSE-SU-2025:01658-1 vom 2025-05-22
+  https://lists.opensuse.org/archives/list/security-announce@lists.opensuse.org/message/62ZXRT5CZ7S7EP54KNID7O2TD5O3RISD/
+* Amazon Linux Security Advisory ALAS-2025-2864 vom 2025-05-29
+  https://alas.aws.amazon.com/AL2/ALAS-2025-2864.html
+* SUSE Security Update SUSE-SU-2025:01565-1 vom 2025-05-29
+  https://lists.suse.com/pipermail/sle-security-updates/2025-May/020977.html
+* SUSE Security Update SUSE-SU-2025:01778-1 vom 2025-05-30
+  https://lists.suse.com/pipermail/sle-security-updates/2025-May/020991.html
+* Ubuntu Security Notice USN-7508-2 vom 2025-06-03
+  https://ubuntu.com/security/notices/USN-7508-2
+* SUSE Security Update SUSE-SU-2025:20379-1 vom 2025-06-12
+  https://lists.suse.com/pipermail/sle-security-updates/2025-June/021490.html
+* SUSE Security Update SUSE-SU-2025:20452-1 vom 2025-06-30
+  https://lists.suse.com/pipermail/sle-security-updates/2025-June/021715.html
+* Rocky Linux Security Advisory RLBA-2026:0860 vom 2026-01-23
+  https://errata.build.resf.org/RLBA-2026:0860
+
+Prüfauftrag
+
+Prüfen, ob die genannten Produkte und betroffenen Versionen innerhalb der Organisation eingesetzt werden.
+
+Das Prüfergebnis, die identifizierten Systeme und der Umsetzungsstand sind im Ticket zu dokumentieren.
+
+Handlungsbedarf
+
+1. Betroffenheit prüfen.
+2. Maßnahmen aus der Quelle technisch bewerten.
+3. Freigegebene Maßnahmen umsetzen.
+4. Umsetzung und Ergebnis im Ticket dokumentieren.
+
+Quelle
+https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1000
+
+Tenable
+https://tenable.example.org/tsc/search/cve/CVE-2025-22247

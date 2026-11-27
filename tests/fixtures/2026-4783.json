@@ -1,0 +1,130 @@
+{
+  "document" : {
+    "aggregate_severity" : {
+      "text" : "mittel"
+    },
+    "category" : "csaf_base",
+    "csaf_version" : "2.0",
+    "distribution" : {
+      "tlp" : {
+        "label" : "WHITE",
+        "url" : "https://www.first.org/tlp/"
+      }
+    },
+    "lang" : "de-DE",
+    "notes" : [ {
+      "category" : "legal_disclaimer",
+      "text" : "Das BSI ist als Anbieter für die eigenen, zur Nutzung bereitgestellten Inhalte nach den allgemeinen Gesetzen verantwortlich. Nutzerinnen und Nutzer sind jedoch dafür verantwortlich, die Verwendung und/oder die Umsetzung der mit den Inhalten bereitgestellten Informationen sorgfältig im Einzelfall zu prüfen."
+    }, {
+      "category" : "description",
+      "text" : "Keycloak ermöglicht Single Sign-On mit Identity and Access Management für moderne Anwendungen und Dienste.",
+      "title" : "Produktbeschreibung"
+    }, {
+      "category" : "summary",
+      "text" : "Ein Angreifer kann mehrere Schwachstellen in Keycloak ausnutzen, um Sicherheitsvorkehrungen zu umgehen und vertrauliche Informationen offenzulegen.",
+      "title" : "Angriff"
+    }, {
+      "category" : "general",
+      "text" : "- Sonstiges\n- UNIX",
+      "title" : "Betroffene Betriebssysteme"
+    } ],
+    "publisher" : {
+      "category" : "other",
+      "contact_details" : "csaf-provider@cert-bund.de",
+      "name" : "Bundesamt für Sicherheit in der Informationstechnik",
+      "namespace" : "https://www.bsi.bund.de"
+    },
+    "references" : [ {
+      "category" : "self",
+      "summary" : "WID-SEC-W-2026-4783 - CSAF Version",
+      "url" : "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-4783.json"
+    }, {
+      "category" : "self",
+      "summary" : "WID-SEC-2026-4783 - Portal Version",
+      "url" : "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4783"
+    }, {
+      "category" : "external",
+      "summary" : "GitHub Security Advisory GHSA-r2gq-8phg-jm54 vom 2026-11-24",
+      "url" : "https://github.com/advisories/GHSA-r2gq-8phg-jm54"
+    }, {
+      "category" : "external",
+      "summary" : "GitHub Security Advisory GHSA-84HR-QP5H-PRWG vom 2026-11-24",
+      "url" : "https://github.com/advisories/GHSA-84HR-QP5H-PRWG"
+    }, {
+      "category" : "external",
+      "summary" : "Red Hat Customer Portal vom 2026-11-24",
+      "url" : "https://access.redhat.com/security/cve/CVE-2026-135768"
+    }, {
+      "category" : "external",
+      "summary" : "Red Hat Customer Portal vom 2026-11-24",
+      "url" : "https://access.redhat.com/security/cve/CVE-2026-136451"
+    } ],
+    "source_lang" : "en-US",
+    "title" : "Keycloak: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+    "tracking" : {
+      "current_release_date" : "2026-11-24T23:00:00.000+00:00",
+      "generator" : {
+        "date" : "2026-11-25T11:54:03.679+00:00",
+        "engine" : {
+          "name" : "BSI-WID",
+          "version" : "1.7.0"
+        }
+      },
+      "id" : "WID-SEC-W-2026-4783",
+      "initial_release_date" : "2026-11-24T23:00:00.000+00:00",
+      "revision_history" : [ {
+        "date" : "2026-11-24T23:00:00.000+00:00",
+        "number" : "1",
+        "summary" : "Initiale Fassung"
+      } ],
+      "status" : "final",
+      "version" : "1"
+    }
+  },
+  "product_tree" : {
+    "branches" : [ {
+      "branches" : [ {
+        "branches" : [ {
+          "category" : "product_version",
+          "name" : "keycloak-services",
+          "product" : {
+            "name" : "Open Source Keycloak keycloak-services",
+            "product_id" : "T063880",
+            "product_identification_helper" : {
+              "cpe" : "cpe:/a:keycloak:keycloak:keycloak-services"
+            }
+          }
+        }, {
+          "category" : "product_version",
+          "name" : "Operator",
+          "product" : {
+            "name" : "Open Source Keycloak Operator",
+            "product_id" : "T063882",
+            "product_identification_helper" : {
+              "cpe" : "cpe:/a:keycloak:keycloak:operator"
+            }
+          }
+        } ],
+        "category" : "product_name",
+        "name" : "Keycloak"
+      } ],
+      "category" : "vendor",
+      "name" : "Open Source"
+    } ]
+  },
+  "vulnerabilities" : [ {
+    "cve" : "CVE-2026-135768",
+    "product_status" : {
+      "known_affected" : [ "T063880" ]
+    },
+    "release_date" : "2026-11-24T23:00:00.000+00:00",
+    "title" : "CVE-2026-135768"
+  }, {
+    "cve" : "CVE-2026-136451",
+    "product_status" : {
+      "known_affected" : [ "T063882" ]
+    },
+    "release_date" : "2026-11-24T23:00:00.000+00:00",
+    "title" : "CVE-2026-136451"
+  } ]
+}
