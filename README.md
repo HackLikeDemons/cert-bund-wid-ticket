@@ -8,6 +8,8 @@ Einschätzung versehen, ob es Hinweise auf eine Ausnutzung gibt.
 > Kein offizielles Werkzeug des BSI oder des CERT-Bund. Das Projekt nutzt
 > ausschließlich die öffentlich bereitgestellten CSAF-Daten (TLP:WHITE).
 
+![Generator mit Einschätzung, Übersicht und fertigem Ticket für eine Linux-Kernel-Sammelmeldung](docs/screenshot.png)
+
 ## Betrieb mit Docker
 
 ```sh

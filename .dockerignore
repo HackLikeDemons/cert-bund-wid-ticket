@@ -10,3 +10,4 @@ tests/
 ._*
 *.md
 !README.md
+docs/
